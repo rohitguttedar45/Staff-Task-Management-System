@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Add Staff
+{% endblock %}
+
+{% block content %}
+
+<div class="page-title">
+    <h1>Add New Staff</h1>
+    <p>Create a new staff account.</p>
+</div>
+
+<div class="card">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div style="margin-bottom:15px;">
+            <label>Username</label>
+            <input
+                type="text"
+                name="username"
+                required
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                required
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label>Full Name</label>
+            <input
+                type="text"
+                name="name"
+                required
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label>Department</label>
+            <input
+                type="text"
+                name="department"
+                required
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label>Designation</label>
+            <input
+                type="text"
+                name="designation"
+                required
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label>Phone</label>
+            <input
+                type="text"
+                name="phone"
+                required
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+        </div>
+
+        <div style="margin-bottom:20px;">
+            <label>Email</label>
+            <input
+                type="email"
+                name="email"
+                required
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+        </div>
+
+        <button
+            type="submit"
+            style="
+                background:#2563eb;
+                color:white;
+                border:none;
+                padding:10px 20px;
+                border-radius:5px;
+                cursor:pointer;
+            "
+        >
+            Save Staff
+        </button>
+
+        <a
+            href="{% url 'staff_list' %}"
+            style="
+                margin-left:10px;
+                text-decoration:none;
+            "
+        >
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

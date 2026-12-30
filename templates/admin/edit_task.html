@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Task
+{% endblock %}
+
+{% block content %}
+
+<div class="page-title">
+    <h1>Edit Task</h1>
+    <p>Update task details.</p>
+</div>
+
+<div class="card">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div style="margin-bottom: 15px;">
+            <label>Task Title</label>
+            <input
+                type="text"
+                name="title"
+                value="{{ task.title }}"
+                required
+                style="width: 100%; padding: 10px;"
+            >
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Description</label>
+            <textarea
+                name="description"
+                required
+                style="width: 100%; padding: 10px;"
+            >{{ task.description }}</textarea>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Assign To</label>
+
+            <select
+                name="assigned_to"
+                required
+                style="width: 100%; padding: 10px;"
+            >
+
+                {% for staff in staff_members %}
+
+                <option
+                    value="{{ staff.id }}"
+                    {% if task.assigned_to.id == staff.id %}selected{% endif %}
+                >
+                    {{ staff.name }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Priority</label>
+
+            <select
+                name="priority"
+                required
+                style="width: 100%; padding: 10px;"
+            >
+                <option value="Low" {% if task.priority == "Low" %}selected{% endif %}>
+                    Low
+                </option>
+
+                <option value="Medium" {% if task.priority == "Medium" %}selected{% endif %}>
+                    Medium
+                </option>
+
+                <option value="High" {% if task.priority == "High" %}selected{% endif %}>
+                    High
+                </option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Status</label>
+
+            <select
+                name="status"
+                required
+                style="width: 100%; padding: 10px;"
+            >
+                <option value="Pending" {% if task.status == "Pending" %}selected{% endif %}>
+                    Pending
+                </option>
+
+                <option value="In-Progress" {% if task.status == "In-Progress" %}selected{% endif %}>
+                    In Progress
+                </option>
+
+                <option value="Completed" {% if task.status == "Completed" %}selected{% endif %}>
+                    Completed
+                </option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Deadline</label>
+
+            <input
+                type="datetime-local"
+                name="deadline"
+                value="{{ task.deadline|date:'Y-m-d\TH:i' }}"
+                required
+                style="width: 100%; padding: 10px;"
+            >
+        </div>
+
+        <button
+            type="submit"
+            style="padding: 10px 20px;"
+        >
+            Update Task
+        </button>
+
+        <a
+            href="{% url 'task_list' %}"
+            style="margin-left: 10px;"
+        >
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

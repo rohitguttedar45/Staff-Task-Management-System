@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}
+My Tasks
+{% endblock %}
+
+{% block content %}
+
+<div class="page-title">
+    <h1>My Tasks</h1>
+    <p>Tasks assigned to you.</p>
+</div>
+
+<div class="card">
+
+    {% if staff_profile_missing %}
+
+        <p>Your account is not linked to a staff profile. Contact an administrator for assistance.</p>
+
+    {% elif tasks %}
+
+    <table style="
+        width:100%;
+        border-collapse:collapse;
+    ">
+
+        <thead>
+            <tr>
+                <th style="padding:10px;">Task</th>
+                <th style="padding:10px;">Description</th>
+                <th style="padding:10px;">Priority</th>
+                <th style="padding:10px;">Deadline</th>
+                <th style="padding:10px;">Status</th>
+                <th style="padding:10px;">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for task in tasks %}
+
+            <tr>
+
+                <td style="padding:10px;">
+                    {{ task.title }}
+                </td>
+
+                <td style="padding:10px;">
+                    {{ task.description }}
+                </td>
+
+                <td style="padding:10px;">
+                    {{ task.priority }}
+                </td>
+
+                <td style="padding:10px;">
+                    {{ task.deadline|date:"d M Y, h:i A" }}
+                </td>
+
+                <td style="padding:10px;">
+
+                    {% if task.deadline < now and task.status != 'Completed' %}
+
+                        <strong>OVERDUE</strong>
+
+                    {% else %}
+
+                        {{ task.status }}
+
+                    {% endif %}
+
+                </td>
+
+                <td style="padding:10px;">
+
+                    <form
+                        method="POST"
+                        action="{% url 'update_task_status' task.id %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <select
+                            name="status"
+                            style="padding:7px;"
+                        >
+
+                            <option
+                                value="Pending"
+                                {% if task.status == 'Pending' %}
+                                selected
+                                {% endif %}
+                            >
+                                Pending
+                            </option>
+
+                            <option
+                                value="In-Progress"
+                                {% if task.status == 'In-Progress' %}
+                                selected
+                                {% endif %}
+                            >
+                                In-Progress
+                            </option>
+
+                            <option
+                                value="Completed"
+                                {% if task.status == 'Completed' %}
+                                selected
+                                {% endif %}
+                            >
+                                Completed
+                            </option>
+
+                        </select>
+
+                        <button
+                            type="submit"
+                            style="
+                                background:#2563eb;
+                                color:white;
+                                border:none;
+                                padding:7px 10px;
+                                border-radius:4px;
+                                cursor:pointer;
+                            "
+                        >
+                            Update
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+        <p>No tasks assigned to you.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

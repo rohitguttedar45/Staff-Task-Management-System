@@ -1,0 +1,347 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Task Management
+{% endblock %}
+
+{% block content %}
+
+<div class="page-title">
+    <h1>Task Management</h1>
+    <p>View and manage all tasks.</p>
+</div>
+
+<div class="card">
+
+    <!-- Create Task -->
+    <div style="margin-bottom:20px;">
+        <a href="{% url 'create_task' %}"
+           style="
+           display:inline-block;
+           background:#2563eb;
+           color:white;
+           padding:10px 15px;
+           text-decoration:none;
+           border-radius:5px;
+           ">
+            + Create Task
+        </a>
+    </div>
+
+
+    <!-- Search and Filter -->
+    <form method="GET"
+          action="{% url 'task_list' %}"
+          style="margin-bottom:25px;">
+
+        <div style="
+            display:grid;
+            grid-template-columns:2fr 1fr 1fr 1fr;
+            gap:10px;
+            align-items:end;
+        ">
+
+            <!-- Search -->
+            <div>
+                <label>Search Task</label>
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ search }}"
+                    placeholder="Enter task title"
+                    style="
+                    width:100%;
+                    padding:10px;
+                    margin-top:5px;
+                    box-sizing:border-box;
+                    "
+                >
+            </div>
+
+
+            <!-- Status -->
+            <div>
+                <label>Status</label>
+
+                <select
+                    name="status"
+                    style="
+                    width:100%;
+                    padding:10px;
+                    margin-top:5px;
+                    "
+                >
+
+                    <option value="">All Status</option>
+
+                    <option value="Pending"
+                        {% if selected_status == 'Pending' %}
+                        selected
+                        {% endif %}
+                    >
+                        Pending
+                    </option>
+
+                    <option value="In-Progress"
+                        {% if selected_status == 'In-Progress' %}
+                        selected
+                        {% endif %}
+                    >
+                        In-Progress
+                    </option>
+
+                    <option value="Completed"
+                        {% if selected_status == 'Completed' %}
+                        selected
+                        {% endif %}
+                    >
+                        Completed
+                    </option>
+
+                </select>
+            </div>
+
+
+            <!-- Priority -->
+            <div>
+                <label>Priority</label>
+
+                <select
+                    name="priority"
+                    style="
+                    width:100%;
+                    padding:10px;
+                    margin-top:5px;
+                    "
+                >
+
+                    <option value="">All Priority</option>
+
+                    <option value="Low"
+                        {% if selected_priority == 'Low' %}
+                        selected
+                        {% endif %}
+                    >
+                        Low
+                    </option>
+
+                    <option value="Medium"
+                        {% if selected_priority == 'Medium' %}
+                        selected
+                        {% endif %}
+                    >
+                        Medium
+                    </option>
+
+                    <option value="High"
+                        {% if selected_priority == 'High' %}
+                        selected
+                        {% endif %}
+                    >
+                        High
+                    </option>
+
+                </select>
+            </div>
+
+
+            <!-- Staff -->
+            <div>
+                <label>Staff</label>
+
+                <select
+                    name="staff"
+                    style="
+                    width:100%;
+                    padding:10px;
+                    margin-top:5px;
+                    "
+                >
+
+                    <option value="">All Staff</option>
+
+                    {% for staff in staff_members %}
+
+                    <option
+                        value="{{ staff.id }}"
+                        {% if selected_staff == staff.id|stringformat:"s" %}
+                        selected
+                        {% endif %}
+                    >
+                        {{ staff.name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+            </div>
+
+        </div>
+
+
+        <!-- Buttons -->
+        <div style="margin-top:15px;">
+
+            <button
+                type="submit"
+                style="
+                background:#2563eb;
+                color:white;
+                border:none;
+                padding:10px 18px;
+                border-radius:5px;
+                cursor:pointer;
+                "
+            >
+                Filter
+            </button>
+
+
+            <a
+                href="{% url 'task_list' %}"
+                style="
+                display:inline-block;
+                margin-left:8px;
+                padding:10px 15px;
+                text-decoration:none;
+                border:1px solid #ccc;
+                border-radius:5px;
+                "
+            >
+                Clear
+            </a>
+
+        </div>
+
+    </form>
+
+
+    <!-- Task Table -->
+
+    <table style="
+        width:100%;
+        border-collapse:collapse;
+    ">
+
+        <thead>
+
+            <tr style="text-align:left;">
+
+                <th style="padding:10px;">ID</th>
+
+                <th style="padding:10px;">Task</th>
+
+                <th style="padding:10px;">Staff</th>
+
+                <th style="padding:10px;">Priority</th>
+
+                <th style="padding:10px;">Status</th>
+
+                <th style="padding:10px;">Deadline</th>
+
+                <th style="padding:10px;">Action</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for task in tasks %}
+
+            <tr>
+
+                <td style="padding:10px;">
+                    {{ task.id }}
+                </td>
+
+                <td style="padding:10px;">
+                    {{ task.title }}
+                </td>
+
+                <td style="padding:10px;">
+                    {{ task.assigned_to.name }}
+                </td>
+
+                <td style="padding:10px;">
+                    {{ task.priority }}
+                </td>
+
+                <td style="padding:10px;">
+
+                    {% if task.deadline < now and task.status != 'Completed' %}
+
+                        OVERDUE
+
+                    {% else %}
+
+                        {{ task.status }}
+
+                    {% endif %}
+
+                </td>
+
+                <td style="padding:10px;">
+                    {{ task.deadline|date:"d M Y, h:i A" }}
+                </td>
+
+                <td style="padding:10px;">
+
+                    <a
+                        href="{% url 'edit_task' task.id %}"
+                        style="
+                        display:inline-block;
+                        background:#2563eb;
+                        color:white;
+                        padding:6px 12px;
+                        text-decoration:none;
+                        border-radius:4px;
+                        "
+                    >
+                        Edit
+                    </a>
+
+
+                    <a
+                        href="{% url 'delete_task' task.id %}"
+                        style="
+                        display:inline-block;
+                        background:#dc2626;
+                        color:white;
+                        padding:6px 12px;
+                        text-decoration:none;
+                        border-radius:4px;
+                        margin-left:5px;
+                        "
+                    >
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td
+                    colspan="7"
+                    style="padding:20px;"
+                >
+                    No tasks available.
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

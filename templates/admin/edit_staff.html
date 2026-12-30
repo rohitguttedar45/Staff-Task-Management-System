@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Staff
+{% endblock %}
+
+{% block content %}
+
+<div class="page-title">
+    <h1>Edit Staff</h1>
+    <p>Update staff information.</p>
+</div>
+
+<div class="card">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div style="margin-bottom:15px;">
+            <label>Full Name</label>
+            <input
+                type="text"
+                name="name"
+                value="{{ staff.name }}"
+                required
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label>Department</label>
+            <input
+                type="text"
+                name="department"
+                value="{{ staff.department }}"
+                required
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label>Designation</label>
+            <input
+                type="text"
+                name="designation"
+                value="{{ staff.designation }}"
+                required
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label>Phone</label>
+            <input
+                type="text"
+                name="phone"
+                value="{{ staff.phone }}"
+                required
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+        </div>
+
+        <div style="margin-bottom:20px;">
+            <label>Email</label>
+            <input
+                type="email"
+                name="email"
+                value="{{ staff.email }}"
+                required
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+        </div>
+
+        <button
+            type="submit"
+            style="
+                background:#2563eb;
+                color:white;
+                border:none;
+                padding:10px 20px;
+                border-radius:5px;
+                cursor:pointer;
+            "
+        >
+            Save Changes
+        </button>
+
+        <a
+            href="{% url 'staff_list' %}"
+            style="margin-left:10px; text-decoration:none;"
+        >
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Create Task
+{% endblock %}
+
+{% block content %}
+
+<div class="page-title">
+    <h1>Create Task</h1>
+    <p>Assign a new task to staff.</p>
+</div>
+
+<div class="card">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div style="margin-bottom:15px;">
+            <label>Task Title</label>
+
+            <input
+                type="text"
+                name="title"
+                required
+                placeholder="Enter task title"
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+        </div>
+
+
+        <div style="margin-bottom:15px;">
+            <label>Description</label>
+
+            <textarea
+                name="description"
+                required
+                placeholder="Enter task description"
+                rows="5"
+                style="width:100%; padding:10px; margin-top:5px;"
+            ></textarea>
+        </div>
+
+
+        <div style="margin-bottom:15px;">
+            <label>Assign Staff</label>
+
+            <select
+                name="assigned_to"
+                required
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+
+                <option value="">
+                    Select Staff
+                </option>
+
+                {% for staff in staff_members %}
+
+                <option value="{{ staff.id }}">
+                    {{ staff.name }} - {{ staff.department }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <div style="margin-bottom:15px;">
+            <label>Priority</label>
+
+            <select
+                name="priority"
+                required
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+
+                <option value="Low">
+                    Low
+                </option>
+
+                <option value="Medium" selected>
+                    Medium
+                </option>
+
+                <option value="High">
+                    High
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div style="margin-bottom:20px;">
+            <label>Deadline</label>
+
+            <input
+                type="datetime-local"
+                name="deadline"
+                required
+                style="width:100%; padding:10px; margin-top:5px;"
+            >
+        </div>
+
+
+        <button
+            type="submit"
+            style="
+                background:#2563eb;
+                color:white;
+                border:none;
+                padding:10px 20px;
+                border-radius:5px;
+                cursor:pointer;
+            "
+        >
+            Save Task
+        </button>
+
+
+        <a
+            href="{% url 'task_list' %}"
+            style="
+                margin-left:10px;
+                text-decoration:none;
+            "
+        >
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

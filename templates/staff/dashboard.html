@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Staff Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="page-title">
+    <h1>Staff Dashboard</h1>
+</div>
+
+<div class="card">
+
+    <h2>Welcome, {{ request.user.username }}</h2>
+
+    <p style="margin-top: 10px;">
+        You are logged in as Staff.
+    </p>
+
+</div>
+
+<div class="card">
+
+    <h2>My Tasks</h2>
+
+    <p style="margin-top:10px;">
+        View and update your assigned tasks.
+    </p>
+
+    <a
+        href="{% url 'my_tasks' %}"
+        style="
+            display:inline-block;
+            margin-top:15px;
+            background:#2563eb;
+            color:white;
+            padding:10px 15px;
+            text-decoration:none;
+            border-radius:5px;
+        "
+    >
+        View My Tasks
+    </a>
+
+</div>
+
+<div class="card">
+
+    <h2>Notifications</h2>
+
+    <p style="margin-top:10px;">
+        Check your latest task notifications.
+    </p>
+
+    <a
+        href="{% url 'notifications' %}"
+        style="
+            display:inline-block;
+            margin-top:15px;
+            background:#2563eb;
+            color:white;
+            padding:10px 15px;
+            text-decoration:none;
+            border-radius:5px;
+        "
+    >
+        View Notifications
+    </a>
+
+</div>
+{% endblock %}

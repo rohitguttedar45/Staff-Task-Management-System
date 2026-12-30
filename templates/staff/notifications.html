@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Notifications
+{% endblock %}
+
+{% block content %}
+
+<div class="page-title">
+    <h1>Notifications</h1>
+    <p>View your task notifications.</p>
+</div>
+
+<div class="card">
+
+    {% if notifications %}
+
+        {% for notification in notifications %}
+
+        <div style="
+            padding:15px;
+            margin-bottom:10px;
+            border:1px solid #ddd;
+            border-radius:6px;
+            background:#f9fafb;
+        ">
+
+            <strong>
+                🔔 Notification
+            </strong>
+
+            <p style="margin-top:8px;">
+                {{ notification.message }}
+            </p>
+
+            <small>
+                {{ notification.created_at|date:"d M Y, h:i A" }}
+            </small>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No notifications available.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
